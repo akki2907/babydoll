@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aakanksha & Abhishek — 4 Months</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F3;
+    --blush:#F7E3DE;
+    --rose:#C97B84;
+    --rose-deep:#A85C68;
+    --plum:#4A3540;
+    --sage:#9DAE8C;
+    --gold:#D9B26A;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background: var(--cream);
+    color: var(--plum);
+    font-family:'Nunito', sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  h1,h2,h3,.serif{ font-family:'Cormorant Garamond', serif; }
+
+  /* ---------- floating hearts ambience ---------- */
+  #hearts{
+    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+  }
+  .heart{
+    position:absolute; bottom:-10%; font-size:1.2rem; color:var(--rose);
+    opacity:0.35; animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.4; }
+    90%{ opacity:0.3; }
+    100%{ transform:translateY(-110vh) rotate(25deg); opacity:0; }
+  }
+
+  /* ================= GATE ================= */
+  #gate{
+    position:fixed; inset:0; z-index:10;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 50% 20%, var(--blush), var(--cream) 70%);
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+  }
+  #gate.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .envelope-wrap{ text-align:center; padding:2rem; max-width:480px; width:100%; }
+
+  .envelope{
+    width:140px; height:100px; margin:0 auto 2rem;
+    position:relative; cursor:pointer;
+  }
+  .envelope .body{
+    position:absolute; inset:0; background: var(--rose);
+    border-radius:6px;
+  }
+  .envelope .flap{
+    position:absolute; top:0; left:0; width:0; height:0;
+    border-left:70px solid transparent;
+    border-right:70px solid transparent;
+    border-top:55px solid var(--rose-deep);
+    transform-origin:top;
+    transition: transform 0.5s ease;
+  }
+  .envelope:hover .flap{ transform: rotateX(-25deg); }
+  .envelope .heart-seal{
+    position:absolute; top:38px; left:50%; transform:translateX(-50%);
+    font-size:1.3rem; color:var(--cream);
+  }
+
+  .gate-eyebrow{
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.7rem;
+    color: var(--rose-deep); font-weight:700; margin-bottom:0.6rem;
+  }
+  .gate-title{ font-size:2rem; font-weight:600; margin-bottom:0.5rem; }
+  .gate-sub{ font-size:0.95rem; color:#7a6570; margin-bottom:2rem; }
+
+  .quiz-card{
+    background: #fff; border-radius:18px; padding:1.8rem;
+    box-shadow: 0 20px 50px -20px rgba(169,92,104,0.35);
+    text-align:left;
+  }
+  .quiz-progress{
+    display:flex; gap:6px; margin-bottom:1.2rem;
+  }
+  .quiz-progress span{
+    flex:1; height:4px; border-radius:2px; background: var(--blush);
+    transition: background 0.4s ease;
+  }
+  .quiz-progress span.done{ background: var(--rose); }
+
+  .quiz-q{ font-size:1.25rem; font-weight:600; margin-bottom:1rem; }
+  .quiz-options{ display:flex; flex-direction:column; gap:0.6rem; }
+  .quiz-options button{
+    font-family:'Nunito',sans-serif; font-size:0.95rem;
+    padding:0.75rem 1rem; border-radius:12px;
+    border:1.5px solid var(--blush); background: var(--cream);
+    cursor:pointer; text-align:left; transition: all 0.2s ease;
+    color: var(--plum);
+  }
+  .quiz-options button:hover{ border-color: var(--rose); background:#fff; }
+  .quiz-options button.wrong{ border-color:#e0a0a0; background:#fbecec; animation: shake 0.4s; }
+  .quiz-options button.right{ border-color: var(--sage); background:#eef3e9; }
+
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-6px); }
+    75%{ transform:translateX(6px); }
+  }
+
+  .quiz-feedback{ font-size:0.85rem; margin-top:0.9rem; color: var(--rose-deep); min-height:1.2em; }
+
+  .skip-note{ margin-top:1.2rem; font-size:0.78rem; color:#a08d95; }
+
+  /* ================= MAIN SITE ================= */
+  #site{
+    position:relative; z-index:2;
+    opacity:0; transition: opacity 1s ease;
+  }
+  #site.visible{ opacity:1; }
+
+  section{
+    padding: 6rem 1.5rem;
+    max-width: 760px; margin:0 auto;
+  }
+
+  /* Hero */
+  .hero{
+    min-height:90vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    padding-top:4rem;
+  }
+  .hero .eyebrow{
+    letter-spacing:0.25em; text-transform:uppercase; font-size:0.72rem;
+    color: var(--rose-deep); font-weight:700; margin-bottom:1.2rem;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight:600; line-height:1.05;
+    margin-bottom:1.2rem;
+  }
+  .hero h1 .amp{ color: var(--rose); font-style:italic; }
+  .hero p.tagline{ font-size:1.05rem; color:#7a6570; max-width:420px; margin-bottom:2.5rem; }
+
+  .counter{
+    display:flex; gap:1.6rem; justify-content:center; flex-wrap:wrap;
+  }
+  .counter .num{
+    font-family:'Cormorant Garamond', serif; font-size:2.6rem; font-weight:600;
+    color: var(--rose-deep); line-height:1;
+  }
+  .counter .lab{
+    font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:#a08d95; margin-top:0.3rem;
+  }
+  .counter .unit{ text-align:center; }
+
+  .scroll-cue{
+    margin-top:3.5rem; font-size:0.75rem; color:#b39ba3;
+    display:flex; flex-direction:column; align-items:center; gap:0.4rem;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+
+  /* Divider */
+  .divider{
+    display:flex; align-items:center; gap:1rem; color: var(--rose);
+    max-width:760px; margin: 0 auto; padding: 0 1.5rem;
+  }
+  .divider::before, .divider::after{
+    content:''; flex:1; height:1px; background: var(--blush);
+  }
+
+  /* Note section */
+  .note{ text-align:center; }
+  .note .eyebrow{
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.7rem;
+    color: var(--rose-deep); font-weight:700; margin-bottom:1rem;
+  }
+  .note h2{ font-size: clamp(1.8rem,4vw,2.4rem); margin-bottom:1.5rem; }
+  .note p{
+    font-size:1.08rem; line-height:1.9; color:#5c4a53; max-width:560px; margin:0 auto 1.2rem;
+  }
+  .note .sign{
+    margin-top:2rem; font-family:'Cormorant Garamond', serif;
+    font-style:italic; font-size:1.3rem; color: var(--rose-deep);
+  }
+
+  /* Gallery */
+  .gallery-head{ text-align:center; margin-bottom:2.5rem; }
+  .gallery-head .eyebrow{
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.7rem;
+    color: var(--rose-deep); font-weight:700; margin-bottom:1rem;
+  }
+  .gallery-head h2{ font-size: clamp(1.8rem,4vw,2.4rem); }
+
+  .photo-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem;
+  }
+  .photo-slot{
+    aspect-ratio: 4/5; border-radius:16px; overflow:hidden;
+    background: linear-gradient(135deg, var(--blush), #fff);
+    border: 1.5px dashed #e2c3c3;
+    display:flex; align-items:center; justify-content:center;
+    color:#c79aa0; font-size:0.85rem; text-align:center; padding:1rem;
+    position:relative;
+  }
+  .photo-slot img{ width:100%; height:100%; object-fit:cover; display:none; }
+  .photo-slot:nth-child(1){ grid-column: span 2; aspect-ratio: 16/10; }
+
+  /* Video */
+  .video-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:1rem;
+  }
+  .video-slot{
+    aspect-ratio: 9/16; max-height:340px; border-radius:16px; overflow:hidden;
+    background: linear-gradient(160deg, #efe3d8, var(--cream));
+    border: 1.5px dashed #d9c2a8;
+    display:flex; align-items:center; justify-content:center;
+    color:#b89a6f; font-size:0.85rem; text-align:center; padding:1rem;
+  }
+  .video-slot video{ width:100%; height:100%; object-fit:cover; display:none; }
+
+  /* Footer */
+  footer{
+    text-align:center; padding: 4rem 1.5rem 3rem; color:#b39ba3; font-size:0.85rem;
+  }
+  footer .heart{ color: var(--rose); }
+
+  @media (max-width:480px){
+    .counter{ gap:1rem; }
+    .counter .num{ font-size:2rem; }
+    .photo-grid{ gap:0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<!-- ============ GATE / QUIZ ============ -->
+<div id="gate">
+  <div class="envelope-wrap">
+    <div id="gateIntro">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="body"></div>
+        <div class="heart-seal">♥</div>
+      </div>
+      <div class="gate-eyebrow">For Abhishek, from Aakanksha</div>
+      <div class="gate-title">Before you open this...</div>
+      <div class="gate-sub">answer a few questions to prove it's really you 🌷</div>
+      <div class="quiz-progress">
+        <span id="p1"></span><span id="p2"></span><span id="p3"></span>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <!-- quiz injected by JS -->
+      </div>
+      <div class="skip-note">psst — edit the questions & answers in the code before you send this 💌</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN SITE ============ -->
+<div id="site">
+
+  <section class="hero">
+    <div class="eyebrow">Aakanksha &amp; Abhishek</div>
+    <h1>4 Months <span class="amp">&amp;</span><br>Counting</h1>
+    <p class="tagline">Since the 9th of April — every single one of them with you. 🌷</p>
+
+    <div class="counter" id="counter">
+      <div class="unit"><div class="num" id="cDays">--</div><div class="lab">Days</div></div>
+      <div class="unit"><div class="num" id="cHours">--</div><div class="lab">Hours</div></div>
+      <div class="unit"><div class="num" id="cMins">--</div><div class="lab">Mins</div></div>
+      <div class="unit"><div class="num" id="cSecs">--</div><div class="lab">Secs</div></div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>scroll for your letter</span>
+      <span>↓</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="note">
+    <div class="eyebrow">A Little Note</div>
+    <h2>To My Abhishek</h2>
+    <!-- EDIT ME: write/personalize this note freely -->
+    <p>
+      Four months in, and I still smile at my phone like an idiot when I see your name pop up.
+      Thank you for making ordinary days feel like something worth remembering — for the
+      inside jokes, the late-night calls, and for choosing me, again and again.
+    </p>
+    <p>
+      Here's to every version of us that's still coming. I love you, today and every day after.
+    </p>
+    <div class="sign">— Aakanksha 🌷</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="gallery-head">
+      <div class="eyebrow">Our Moments</div>
+      <h2>A Few Favorites</h2>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-slot" data-slot="1">Photo 1 — add src in code</div>
+      <div class="photo-slot" data-slot="2">Photo 2</div>
+      <div class="photo-slot" data-slot="3">Photo 3</div>
+      <div class="photo-slot" data-slot="4">Photo 4</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="gallery-head">
+      <div class="eyebrow">Little Clips</div>
+      <h2>Us, In Motion</h2>
+    </div>
+    <div class="video-grid">
+      <div class="video-slot" data-slot="1">Video 1 — add src in code</div>
+      <div class="video-slot" data-slot="2">Video 2</div>
+      <div class="video-slot" data-slot="3">Video 3</div>
+    </div>
+  </section>
+
+  <footer>
+    made with <span class="heart">♥</span> by Aakanksha, just for you
+  </footer>
+
+</div>
+
+<script>
+  /* ---------- floating hearts ---------- */
+  const heartsContainer = document.getElementById('hearts');
+  for(let i=0;i<14;i++){
+    const h = document.createElement('div');
+    h.className='heart';
+    h.textContent = Math.random() > 0.5 ? '♥' : '♡';
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.animationDuration = (10 + Math.random()*10) + 's';
+    h.style.animationDelay = (Math.random()*10) + 's';
+    h.style.fontSize = (0.8 + Math.random()*1.4) + 'rem';
+    heartsContainer.appendChild(h);
+  }
+
+  /* ---------- QUIZ (EDIT questions/answers here) ---------- */
+  const quiz = [
+    {
+      q: "What day did we become official?",
+      options: ["9th April", "14th February", "1st January", "25th December"],
+      correct: 0
+    },
+    {
+      q: "Where was our first date?", // EDIT ME
+      options: ["Edit option A", "Edit option B", "Edit option C", "Edit option D"],
+      correct: 0
+    },
+    {
+      q: "What does Aakanksha call Abhishek?", // EDIT ME
+      options: ["Edit nickname", "Option B", "Option C", "Option D"],
+      correct: 0
+    }
+  ];
+
+  let step = 0;
+  const quizCard = document.getElementById('quizCard');
+  const progressEls = [document.getElementById('p1'), document.getElementById('p2'), document.getElementById('p3')];
+
+  function renderQuiz(){
+    const current = quiz[step];
+    quizCard.innerHTML = `
+      <div class="quiz-q">${current.q}</div>
+      <div class="quiz-options">
+        ${current.options.map((opt,i)=>`<button data-i="${i}">${opt}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="feedback"></div>
+    `;
+    quizCard.querySelectorAll('.quiz-options button').forEach(btn=>{
+      btn.addEventListener('click', ()=>handleAnswer(btn, current));
+    });
+  }
+
+  function handleAnswer(btn, current){
+    const idx = parseInt(btn.dataset.i);
+    const feedback = document.getElementById('feedback');
+    if(idx === current.correct){
+      btn.classList.add('right');
+      feedback.textContent = "yes! you know 💗";
+      progressEls[step].classList.add('done');
+      setTimeout(()=>{
+        step++;
+        if(step < quiz.length){ renderQuiz(); }
+        else{ openEnvelope(); }
+      }, 650);
+    } else {
+      btn.classList.add('wrong');
+      feedback.textContent = "hmm, try again 🌷";
+      setTimeout(()=> btn.classList.remove('wrong'), 400);
+    }
+  }
+
+  renderQuiz();
+
+  /* ---------- envelope open on click too (skip-ish, but keep quiz primary) ---------- */
+  function openEnvelope(){
+    const gate = document.getElementById('gate');
+    const site = document.getElementById('site');
+    gate.classList.add('hidden');
+    site.classList.add('visible');
+    startCounter();
+  }
+
+  /* ---------- days/hours/mins/secs counter ---------- */
+  // EDIT ME if the start date/time needs adjusting
+  const startDate = new Date("2026-04-09T00:00:00");
+
+  function startCounter(){
+    function update(){
+      const now = new Date();
+      let diff = now - startDate;
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const mins = Math.floor((diff / (1000*60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('cDays').textContent = days;
+      document.getElementById('cHours').textContent = hours;
+      document.getElementById('cMins').textContent = mins;
+      document.getElementById('cSecs').textContent = secs;
+    }
+    update();
+    setInterval(update, 1000);
+  }
+</script>
+
+</body>
+</html>
